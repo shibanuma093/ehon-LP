@@ -9,20 +9,22 @@
 /* ---------- CSS Custom Properties ---------- */
 :root {
   /* Brand Colors */
-  --color-main: #FFFFFF;
-  --color-sub: #EBEBEB;
-  /* Lighter gray/beige */
-  --color-accent: #333333;
-  /* Dark gray for text/accents, or keep muted */
-  --color-text: #111111;
-  --color-gray: #777777;
+  --color-main: #FDFCF9;
+  /* Warm Paper White */
+  --color-sub: #EBE6E0;
+  /* Warm Light Gray */
+  --color-accent: #8E786E;
+  /* Muted Warm Brown */
+  --color-text: #4A3F39;
+  /* Warm Dark Gray */
+  --color-gray: #9E9088;
   --color-white: #FFFFFF;
-  --color-bg-base: #F8F8F8;
+  --color-bg-base: #FDFCF9;
 
   /* Derived */
-  --color-bg-alt: #F4F4F4;
-  --color-overlay: rgba(255, 255, 255, 0.8);
-  --color-accent-hover: #555555;
+  --color-bg-alt: #F7F5F2;
+  --color-overlay: rgba(253, 252, 249, 0.85);
+  --color-accent-hover: #6D5C54;
 
   /* Typography */
   --font-heading: 'Noto Serif JP', serif;
@@ -34,7 +36,8 @@
   --font-body: 'Noto Sans JP', '游ゴシック', 'Yu Gothic', sans-serif;
 
   /* Spacing & Layout */
-  --content-max: 700px;
+  --content-max: 800px;
+  /* Standardized width for all content/images */
   --section-py: 100px;
   --section-px: 24px;
 
@@ -94,25 +97,26 @@ h3,
 h4 {
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.04em;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
 }
 
 h1 {
-  font-size: clamp(28px, 5vw, 42px);
+  font-size: clamp(32px, 5.5vw, 52px);
 }
 
 h2 {
-  font-size: clamp(22px, 3.5vw, 30px);
-  margin-bottom: 32px;
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 40px;
 }
 
 h3 {
-  font-size: clamp(18px, 2.5vw, 22px);
+  font-size: clamp(20px, 3vw, 26px);
 }
 
 p {
-  font-size: clamp(15px, 1.8vw, 18px);
+  font-size: clamp(16px, 2vw, 19px);
 }
 
 /* ---------- Layout Utilities ---------- */
@@ -127,15 +131,17 @@ p {
 /* ---------- Header ---------- */
 .header {
   position: relative;
-  background-color: var(--color-white);
-  border-bottom: 1px solid #EEEEEE;
+  background-color: var(--color-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(142, 120, 110, 0.08);
   width: 100%;
   z-index: 100;
 }
 
 .header__top {
-  background-color: var(--color-white);
-  border-bottom: 1px solid #EEEEEE;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(142, 120, 110, 0.08);
   padding: 8px var(--section-px);
   display: flex;
   justify-content: space-between;
@@ -165,18 +171,18 @@ p {
 }
 
 .header__btn {
-  background-color: #333333;
-  color: #fff;
+  background-color: var(--color-accent);
+  color: var(--color-white);
   padding: 8px 16px;
   font-size: 12px;
-  border-radius: 0;
+  border-radius: 2px;
   /* Square/Sharp */
   transition: background-color 0.3s;
 }
 
 .header__btn:hover {
-  background-color: #555555;
-  color: #fff;
+  background-color: var(--color-accent-hover);
+  color: var(--color-white);
 }
 
 .header__main {
@@ -216,7 +222,7 @@ p {
   left: 0;
   width: 0;
   height: 1px;
-  background-color: var(--color-text);
+  background-color: var(--color-accent);
   transition: width 0.3s;
 }
 
@@ -239,7 +245,7 @@ p {
 /* ---------- CTA Button ---------- */
 .cta-btn {
   display: inline-block;
-  background-color: #333333;
+  background-color: var(--color-accent);
   color: var(--color-white);
   font-family: var(--font-body);
   font-size: 16px;
@@ -255,9 +261,9 @@ p {
 }
 
 .cta-btn:hover {
-  background-color: #333333;
+  background-color: var(--color-accent-hover);
   color: var(--color-white);
-  opacity: 0.8;
+  opacity: 1;
   transform: none;
   box-shadow: none;
 }
@@ -269,25 +275,65 @@ p {
 .cta-note {
   display: block;
   font-size: 13px;
-  color: #333;
+  color: var(--color-text);
   margin-top: 12px;
   text-align: center;
+  /* Ensure strict centering */
+  width: 100%;
+}
+
+.section__inner {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
 }
 
 .cta-wrap {
   text-align: center;
   margin-top: 48px;
+  width: 100%;
+}
+
+/* Constrain text width for readability while allowing images to be full width */
+.section__inner p,
+.section__inner ul,
+.section__inner ol,
+.section__inner dl,
+.section__heading,
+.pricing__card {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Exceptions: Images should be full width of container */
+.section__inner img {
+  max-width: 100%;
+}
+
+/* Ensure containers themselves don't exceed the standard width effectively */
+.empathy__image,
+.product__image,
+.quality__image,
+.flow__image,
+.future__image {
+  max-width: 100%;
+  /* Will follow --content-max (800px) from section__inner */
+}
+
+/* Reset margin for specific elements that were already handling it */
+.section__heading {
+  text-align: center;
+  margin-bottom: 48px;
+  position: relative;
 }
 
 /* ============================================
    ① Hero Section
    ============================================ */
-/* ============================================
-   ① Hero Section
-   ============================================ */
 .hero {
   position: relative;
-  padding: 80px var(--section-px);
+  padding: 120px var(--section-px) 100px;
   background: var(--color-bg-base);
   text-align: center;
 }
@@ -298,35 +344,44 @@ p {
 }
 
 .hero__content {
-  margin-bottom: 60px;
+  margin-bottom: 40px;
+  /* Reduced gap */
   opacity: 0;
-  animation: fadeUp 1s 0.3s forwards;
+  animation: fadeUp 1.5s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .hero__title {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: clamp(32px, 5vw, 48px);
-  line-height: 1.4;
-  margin-bottom: 24px;
+  font-family: var(--font-heading);
+  /* Revert to Serif for elegance */
+  font-weight: 500;
+  font-size: clamp(32px, 5.5vw, 52px);
+  line-height: 1.5;
+  margin-bottom: 32px;
   color: var(--color-text);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.15em;
 }
 
 .hero__sub {
-  font-size: clamp(16px, 2.5vw, 20px);
-  line-height: 1.8;
+  font-size: clamp(15px, 2.5vw, 18px);
+  line-height: 2.2;
   color: var(--color-text);
-  font-weight: 700;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
 }
 
 .hero__visual {
   width: 100%;
-  border-radius: 24px;
+  max-width: 800px;
+  /* Explicitly match --content-max */
+  margin: 0 auto;
+  border-radius: 6px;
+  /* Slightly sharper for picture book feel */
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 30px 60px rgba(74, 63, 57, 0.08);
+  /* Warm shadow */
   opacity: 0;
-  animation: fadeUp 1s 0.6s forwards;
+  animation: fadeUp 1.8s 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .hero__visual img {
@@ -359,7 +414,7 @@ p {
    ② Empathy Section
    ============================================ */
 .empathy__image {
-  max-width: 560px;
+  max-width: 100%;
   margin: 0 auto 40px;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -481,7 +536,7 @@ p {
 
 .product__image {
   margin: 40px auto;
-  max-width: 520px;
+  max-width: 100%;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -539,7 +594,8 @@ p {
 .pricing__includes {
   list-style: none;
   text-align: left;
-  max-width: 320px;
+  max-width: 440px;
+  /* Widened for detailed text */
   margin: 0 auto 32px;
 }
 
@@ -585,7 +641,7 @@ p {
    ⑥ Quality Section
    ============================================ */
 .quality__image {
-  max-width: 560px;
+  max-width: 100%;
   margin: 0 auto 40px;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -683,7 +739,7 @@ p {
 }
 
 .flow__image {
-  max-width: 480px;
+  max-width: 100%;
   margin: 44px auto 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -720,7 +776,7 @@ p {
 }
 
 .future__image {
-  max-width: 560px;
+  max-width: 100%;
   margin: 0 auto 40px;
   border-radius: var(--radius-lg);
   overflow: hidden;
