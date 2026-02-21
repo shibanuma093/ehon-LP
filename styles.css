@@ -240,6 +240,10 @@ p {
     display: none;
     /* Hide nav used for desktop */
   }
+
+  .header__logo a {
+    font-size: 18px;
+  }
 }
 
 /* ---------- CTA Button ---------- */
